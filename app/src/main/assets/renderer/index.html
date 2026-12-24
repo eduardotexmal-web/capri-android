@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://capri.local; font-src 'self'; media-src 'self' capri: blob:; connect-src 'self' capri: https:">
+  <title>Capri</title>
+  <link rel="stylesheet" href="styles/capri.css">
+  <link rel="stylesheet" href="styles/classic.css">
+</head>
+<body>
+  <div id="custom-background" aria-hidden="true"></div>
+  <aside id="capri-sidebar" class="capri-sidebar" aria-label="Menú de Capri" hidden>
+  <header class="sidebar-header">
+    <button id="sidebar-hide" class="sidebar-hide" type="button" aria-label="Ocultar menú">›</button>
+    <span class="sidebar-kicker">CYBERNETIC COMPANION</span>
+    <h1>CAPRI<span>_</span></h1>
+    <span class="sidebar-version">ANDROID SYSTEM / BETA</span>
+  </header>
+  <section class="sidebar-section">
+    <h2 data-i18n="profile">PERFIL</h2>
+    <label class="sidebar-label" for="sidebar-username" data-i18n="username">NOMBRE DE USUARIO</label>
+    <div class="sidebar-profile">
+      <input id="sidebar-username" type="text" maxlength="24" placeholder="¿Cómo te llamas?" autocomplete="off">
+      <button id="sidebar-save-name" type="button" data-i18n="save">OK</button>
+    </div>
+  </section>
+  <section class="sidebar-section">
+    <h2 data-i18n="system">SISTEMA</h2>
+    <button class="sidebar-option" data-action="talk" type="button"><span data-i18n="talk">CHAT CON CAPRI</span><b class="status-ready">●</b></button>
+    <button class="sidebar-option" data-action="icon" type="button"><span data-i18n="icon">PERSONALIZAR MASCOTA</span><b class="status-ready">●</b></button>
+    <button class="sidebar-option" data-action="connect" type="button"><span data-i18n="connect">CONEXIONES</span><b class="status-pending">●</b></button>
+    <button class="sidebar-option" data-action="claude" type="button"><span data-i18n="claude">ASISTENTE CLAUDE</span><b class="status-pending">●</b></button>
+    <button class="sidebar-option" data-action="folder" type="button"><span data-i18n="folder">CARPETAS</span><b class="status-pending">●</b></button>
+    <button class="sidebar-option" data-action="custom" type="button"><span data-i18n="custom">PERSONALIDAD Y MEMORIA</span><b class="status-ready">●</b></button>
+  </section>
+  <section class="sidebar-section">
+    <h2 data-i18n="appearance">APARIENCIA</h2>
+    <button class="sidebar-option" data-action="language" type="button"><span data-i18n="language">IDIOMA</span><b>文</b></button>
+    <button class="sidebar-option" data-action="theme" type="button"><span data-i18n="theme">TEMA VISUAL</span><b>◐</b></button>
+    <button class="sidebar-option" data-action="skins" type="button"><span data-i18n="skins">SKINS</span><b>✦</b></button>
+    <button class="sidebar-option" data-action="motion" type="button"><span data-i18n="motion">MOVIMIENTO</span><b>↝</b></button>
+    <button class="sidebar-option" data-action="background" type="button"><span data-i18n="background">FONDO PERSONALIZADO</span><b>＋</b></button>
+    <button class="sidebar-option" data-action="background-reset" type="button"><span data-i18n="backgroundReset">RESTAURAR FONDO</span><b>↺</b></button>
+  </section>
+  <footer class="sidebar-footer">
+    <span data-i18n="connection">CONEXIÓN DE CAPRI</span>
+    <span class="sidebar-online" data-i18n="active">● SISTEMA ACTIVO</span>
+  </footer>
+</aside>
+<div id="capri-mode-switch" class="capri-mode-switch" hidden>
+  <button type="button" data-mode="floating" data-i18n="floatingMode">FLOTANTE</button>
+</div>
+
+<button id="android-menu" class="android-menu" type="button">☰</button>
+  <div id="capri" class="capri">
+    <canvas id="sprite" class="capri__sprite" aria-label="Capri"></canvas>
+    <img id="santa-hat" class="capri__hat" src="../assets/capri/santa-hat.png" alt="" aria-hidden="true">
+  </div>
+
+  <canvas id="fx" class="fx" aria-hidden="true"></canvas>
+
+  <canvas id="chip" class="chip" hidden aria-label="Capri’s biochip"></canvas>
+  <canvas id="mask" class="chip" hidden aria-label="Capri, asleep"></canvas>
+
+  <aside id="panel" class="panel" data-kind="info" hidden aria-live="polite">
+    <div class="panel__frame">
+      <div class="panel__plate">
+        <figure class="panel__face" aria-hidden="true">
+          <img src="../assets/capri/capri-face.png" alt="">
+        </figure>
+        <div class="panel__body">
+          <header class="panel__meta">
+            <span class="panel__who">Capri</span>
+            <span class="panel__tag"></span>
+            <span class="panel__state"></span>
+          </header>
+          <p class="panel__line"></p>
+          <p class="panel__quote" hidden></p>
+          <div class="panel__progress" hidden><span class="panel__bar"></span></div>
+          <div class="panel__reply" hidden></div>
+          <section class="panel__report" hidden></section>
+          <p class="panel__summary" hidden></p>
+          <ol class="panel__log" hidden></ol>
+          <div class="panel__actions" hidden></div>
+          <form class="panel__chat" hidden autocomplete="off">
+            <input class="panel__input" type="text" maxlength="500" spellcheck="false">
+            <button class="panel__action panel__model" type="button" hidden aria-label="Importar modelo Gemma" title="Importar modelo Gemma">IA</button>
+            <button class="panel__action is-primary panel__send" type="submit"></button>
+            <button class="panel__action panel__close" type="button">✕</button>
+          </form>
+          <p class="panel__note" hidden></p>
+        </div>
+      </div>
+      <div class="panel__tail" aria-hidden="true"></div>
+    </div>
+  </aside>
+
+  <div id="ticker" class="ticker" hidden>
+    <div class="ticker__plate">
+      <span class="ticker__dot" aria-hidden="true"></span>
+      <span class="ticker__verb"></span>
+      <span class="ticker__target"></span>
+    </div>
+  </div>
+
+  <script src="js/diagnostic.js"></script>
+  <script src="js/android-host.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

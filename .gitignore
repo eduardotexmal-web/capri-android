@@ -7,3 +7,11 @@ captures/
 tools/preview/out/
 *.jks
 *.keystore
+
+# Backups and temporary comparison files
+*.bak
+*.bak.*
+*.bak-*
+*.before-*
+*.pre-*
+*.diff
